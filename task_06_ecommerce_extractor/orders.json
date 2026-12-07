@@ -1,0 +1,29 @@
+[
+    {
+        "order_id": 10001,
+        "customer": "Maks Smith",
+        "email": "maks@gmail.com",
+        "phone": "+380501234567",
+        "product": "Laptop",
+        "price": 35000,
+        "discount": 10
+    },
+    {
+        "order_id": 10002,
+        "customer": "Sasha Smith",
+        "email": "sasha@example.com",
+        "phone": "0671234567",
+        "product": "Smartphone",
+        "price": 18000,
+        "discount": 5
+    },
+    {
+        "order_id": 10003,
+        "customer": "Masha Smith",
+        "email": "masha@gmail.com",
+        "phone": "0509876543",
+        "product": "Monitor",
+        "price": 12000,
+        "discount": 15
+    }
+]

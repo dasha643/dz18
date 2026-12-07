@@ -1,0 +1,28 @@
+{
+    "total_logs": 7,
+    "ip_addresses": [
+        "192.168.1.10",
+        "10.0.0.5"
+    ],
+    "level_counts": {
+        "INFO": 2,
+        "ERROR": 2,
+        "WARNING": 1,
+        "CRITICAL": 1,
+        "DEBUG": 1
+    },
+    "errors_and_criticals": [
+        "2026-12-03 08:16:01 - Database connection failed",
+        "2026-12-03 08:19:33 - Server is unavailable",
+        "2026-12-03 08:20:15 - API request failed"
+    ],
+    "messages_on_2026-12-03": [
+        "User admin logged in from 192.168.1.10",
+        "Database connection failed",
+        "Disk space is low",
+        "User john logged in from 10.0.0.5",
+        "Server is unavailable",
+        "API request failed",
+        "Cache was cleared"
+    ]
+}
