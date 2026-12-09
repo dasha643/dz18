@@ -9,17 +9,17 @@ def clean_text(text: str) -> str:
     return '\n'.join(line for line in lines if line.strip())
 
 
-def find_emails(text: str):
+def find_emails(text: str) -> list[str]:
     """знаходить всі адреси в тексті"""
     return re.findall(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}', text)
 
 
-def find_numbers(text: str):
+def find_numbers(text: str)-> list[str]:
     """знаходить всі числа в тексті"""
     return re.findall(r'\b\d+\b', text)
 
 
-def hide_emails(text: str):
+def hide_emails(text: str)-> str:
     """замінює email на [EMAIL HIDDEN]"""
     return re.sub(
         r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}',

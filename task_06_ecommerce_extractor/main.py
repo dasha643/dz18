@@ -1,5 +1,6 @@
 import re
 import json
+from typing import Any, Dict, List
 
 
 ORDER_PATTERN = re.compile(
@@ -13,7 +14,7 @@ ORDER_PATTERN = re.compile(
 )
 
 
-def parse_orders(data):
+def parse_orders(data: str) -> List[Dict[str, Any]]:
     """текст замовлень у список словників"""
     orders = []
     for match in ORDER_PATTERN.finditer(data):
@@ -25,32 +26,32 @@ def parse_orders(data):
     return orders
 
 
-def count_orders(orders):
+def count_orders(orders: List[Dict[str, Any]]) -> int:
     """повертає загальну кількість замовлень"""
     return len(orders)
 
 
-def most_expensive_order(orders):
+def most_expensive_order(orders: List[Dict[str, Any]]) -> Dict[str, Any]:
     """знаходить замовлення з найбільшою ціною"""
     return max(orders, key=lambda x: x['price'])
 
 
-def average_price(orders):
+def average_price(orders: List[Dict[str, Any]]) -> float:
     """обчислює серебню ціну замовлення"""
     return sum(o['price'] for o in orders) / len(orders)
 
 
-def total_discount_amount(orders):
+def total_discount_amount(orders: List[Dict[str, Any]]) -> float:
     """загальну суму знижок"""
     return sum(o['price'] * o['discount'] / 100 for o in orders)
 
 
-def gmail_customers(orders):
+def gmail_customers(orders: List[Dict[str, Any]]) -> List[str]:
     """повертає список клієнтів, які використовують gmail"""
     return [o['customer'] for o in orders if 'gmail.com' in o['email']]
 
 
-def export_to_json(orders, path='orders.json'):
+def export_to_json(orders: List[Dict[str, Any]], path='orders.json') -> None:
     """експортує список в json"""
     with open(path, 'w', encoding='utf-8') as file:
         json.dump(orders, file, indent=4, ensure_ascii=False)

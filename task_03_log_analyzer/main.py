@@ -1,6 +1,7 @@
 import re
 import json
 from collections import Counter
+from typing import Any, Dict, List
 
 
 LOG_PATTERN = re.compile(
@@ -13,22 +14,22 @@ LOG_PATTERN = re.compile(
 IP_PATTERN = re.compile(r'\b(?:\d{1,3}\.){3}\d{1,3}\b')
 
 
-def parse_log(logs: str):
+def parse_log(logs: str) -> List[Dict[str, str]]:
     """лог-рядки у структуровані словники"""
     return [match.groupdict() for match in LOG_PATTERN.finditer(logs)]
 
 
-def find_ips(logs: str):
+def find_ips(logs: str) -> List[str]:
     """знаходить усі ip в лог файлі"""
     return [match.group() for match in IP_PATTERN.finditer(logs)]
 
 
-def count_levels(parsed_logs):
+def count_levels(parsed_logs: List[Dict[str, str]]) -> Dict[str, int]:
     """підраховує кількість повідомлень кожного рівня логування"""
     return dict(Counter(log['level'] for log in parsed_logs))
 
 
-def filter_by_levels(parsed_logs, levels):
+def filter_by_levels(parsed_logs: List[Dict[str, str]], levels: tuple[str, ...]) -> List[str]:
     """повертає повідомлення з конкретним рівнем логування"""
     return [
         f"{log['date']} {log['time']} - {log['message']}"
@@ -37,12 +38,12 @@ def filter_by_levels(parsed_logs, levels):
     ]
 
 
-def messages_on_date(parsed_logs, target_date: str):
+def messages_on_date(parsed_logs: List[Dict[str, str]], target_date: str) -> List[str]:
     """повертає всі повідомлення за конкретну дату"""
     return [log['message'] for log in parsed_logs if log['date'] == target_date]
 
 
-def build_report (logs: str, target_date: str = '2026-12-03'):
+def build_report (logs: str, target_date: str = '2026-12-03') -> Dict[str, Any]:
     """повний звіт логів"""
     parsed_logs = parse_log(logs)
     return {
